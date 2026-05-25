@@ -1,0 +1,59 @@
+name: Feature request
+description: Suggest a new capability for Lake4Rag
+title: "[FEATURE] <short summary>"
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing an idea! Please describe the use-case first; the implementation can be discussed in comments.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      placeholder: I am building a RAG pipeline for ... and I would like Lake4Rag to ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How could Lake4Rag address this? Sketch an API if you can.
+      render: python
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Pipeline / orchestration
+        - Storage (Delta Lake)
+        - Ingestor
+        - Parser (BYOP)
+        - Processor (chunking)
+        - Embedder
+        - Sink (vector DB)
+        - CLI
+        - Configuration / YAML
+        - Documentation
+        - CI / packaging
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Are you willing to contribute?
+      options:
+        - label: I would be willing to open a PR for this.

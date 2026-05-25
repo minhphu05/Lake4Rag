@@ -1,0 +1,97 @@
+name: Bug report
+description: Report a defect in Lake4Rag
+title: "[BUG] <short summary>"
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill in the details below so we can reproduce and fix it quickly.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what the bug is.
+      placeholder: When I run `pipeline.run_incremental_sync()` against ADLS, I see ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproducer
+      description: Smallest possible code / config that triggers the bug.
+      render: python
+      placeholder: |
+        from lake4rag import RAGPipeline
+        ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour (and traceback if any)
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: lake4rag-version
+    attributes:
+      label: Lake4Rag version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      placeholder: "3.12.3"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: extras
+    attributes:
+      label: Optional extras installed
+      options:
+        - label: pdf (PyMuPDF)
+        - label: tokenizers (tiktoken)
+        - label: voyage
+        - label: openai
+        - label: pgvector
+        - label: mongodb
+        - label: qdrant
+        - label: milvus
+        - label: pinecone
+        - label: azure
+        - label: aws
+        - label: gcs
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Anything else (logs, screenshots, links to a Delta table dump, ...).

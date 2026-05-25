@@ -1,0 +1,126 @@
+# Lake4Rag release-drafter configuration.
+#
+# Categorises merged PRs into the draft release notes based on labels
+# (set automatically by the autolabeler below from the PR title's
+# Conventional Commits prefix).
+#
+# Docs: https://github.com/release-drafter/release-drafter
+
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
+
+categories:
+  - title: "Breaking changes"
+    labels:
+      - "breaking"
+  - title: "New features"
+    labels:
+      - "feat"
+      - "feature"
+      - "enhancement"
+  - title: "Fixes"
+    labels:
+      - "fix"
+      - "bug"
+  - title: "Performance"
+    labels:
+      - "perf"
+      - "performance"
+  - title: "Refactoring"
+    labels:
+      - "refactor"
+  - title: "Documentation"
+    labels:
+      - "docs"
+      - "documentation"
+  - title: "Testing"
+    labels:
+      - "test"
+  - title: "Dependency updates"
+    collapse-after: 5
+    labels:
+      - "dependencies"
+  - title: "CI / build"
+    collapse-after: 5
+    labels:
+      - "ci"
+      - "build"
+
+change-template: "- $TITLE (#$NUMBER) @$AUTHOR"
+change-title-escapes: '\<*_&'
+
+version-resolver:
+  major:
+    labels:
+      - "breaking"
+  minor:
+    labels:
+      - "feat"
+      - "feature"
+      - "enhancement"
+  patch:
+    labels:
+      - "fix"
+      - "bug"
+      - "perf"
+      - "performance"
+      - "docs"
+      - "documentation"
+      - "test"
+      - "refactor"
+      - "ci"
+      - "build"
+      - "dependencies"
+  default: patch
+
+template: |
+  ## What's changed
+
+  $CHANGES
+
+  ## Contributors
+
+  Thanks to everyone who contributed to this release: $CONTRIBUTORS
+
+  ## Install
+
+  ```bash
+  pip install lake4rag==$RESOLVED_VERSION
+  ```
+
+  See [`CHANGELOG.md`](https://github.com/lake4rag/lake4rag/blob/main/CHANGELOG.md) for the curated, human-written notes.
+
+autolabeler:
+  - label: "breaking"
+    title:
+      - '/^[a-z]+(\(.+\))?!:/'
+    body:
+      - "/BREAKING CHANGE/"
+  - label: "feat"
+    title:
+      - "/^feat(\\(.+\\))?:/"
+  - label: "fix"
+    title:
+      - "/^fix(\\(.+\\))?:/"
+  - label: "perf"
+    title:
+      - "/^perf(\\(.+\\))?:/"
+  - label: "refactor"
+    title:
+      - "/^refactor(\\(.+\\))?:/"
+  - label: "docs"
+    title:
+      - "/^docs(\\(.+\\))?:/"
+  - label: "test"
+    title:
+      - "/^test(\\(.+\\))?:/"
+  - label: "ci"
+    title:
+      - "/^ci(\\(.+\\))?:/"
+  - label: "build"
+    title:
+      - "/^build(\\(.+\\))?:/"
+  - label: "dependencies"
+    title:
+      - "/^deps(\\(.+\\))?:/"
+      - "/^chore\\(deps\\):/"

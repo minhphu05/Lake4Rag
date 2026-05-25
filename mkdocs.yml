@@ -1,0 +1,167 @@
+# Copyright 2026 Lake4Rag Authors
+# Licensed under the Apache License, Version 2.0
+#
+# MkDocs Material configuration. Run `mkdocs serve` for live reload.
+
+site_name: Lake4Rag
+site_description: High-performance, stateful RAG data pipeline framework leveraging Polars + delta-rs and the Medallion Architecture.
+site_url: https://lake4rag.github.io/lake4rag/
+site_author: Lake4Rag Authors
+
+repo_name: lake4rag/lake4rag
+repo_url: https://github.com/lake4rag/lake4rag
+edit_uri: edit/main/docs/
+
+copyright: Copyright &copy; 2026 Lake4Rag Authors &mdash; Apache License 2.0
+
+theme:
+  name: material
+  logo: assets/lake4rag-logo.png
+  favicon: assets/lake4rag-logo.png
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - announce.dismiss
+    - content.action.edit
+    - content.action.view
+    - content.code.annotate
+    - content.code.copy
+    - content.tabs.link
+    - content.tooltips
+    - navigation.footer
+    - navigation.indexes
+    - navigation.instant
+    - navigation.sections
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.share
+    - search.suggest
+    - toc.follow
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: vi
+          name: Tiếng Việt
+          build: true
+          nav_translations:
+            Home: Trang chủ
+            Getting started: Bắt đầu
+            Architecture: Kiến trúc
+            Modules: Các module
+            Guides: Hướng dẫn
+            Comparisons: So sánh
+            API reference: API
+            Changelog: Lịch sử thay đổi
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: true
+            show_root_heading: true
+            show_signature_annotations: true
+            separate_signature: true
+            merge_init_into_class: true
+            docstring_style: google
+            members_order: source
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/lake4rag/lake4rag
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/lake4rag/
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - getting-started/installation.md
+      - getting-started/quickstart.md
+      - getting-started/concepts.md
+  - Architecture:
+      - architecture/medallion.md
+      - architecture/compute-storage-separation.md
+      - architecture/stateful-rag.md
+      - architecture/storage-internals.md
+      - architecture/enterprise-hardening.md
+  - Modules:
+      - modules/ingestor.md
+      - modules/parser.md
+      - modules/universal_parser.md
+      - modules/processor.md
+      - modules/embedder.md
+      - modules/sinks.md
+      - modules/native_lake.md
+      - modules/storage.md
+  - Guides:
+      - guides/custom-parser.md
+      - guides/custom-sink.md
+      - guides/incremental-sync.md
+      - guides/yaml-config.md
+  - Comparisons:
+      - Lake4Rag vs LangChain: comparison_langchain.md
+  - API reference: api/reference.md
+  - Changelog: changelog.md

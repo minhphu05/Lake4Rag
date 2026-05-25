@@ -1,0 +1,38 @@
+# Copyright 2026 Lake4Rag Authors
+# Licensed under the Apache License, Version 2.0
+#
+# Auto-drafts the next release's notes based on merged PRs and their
+# Conventional Commit prefixes. The draft can be edited manually before
+# being published. Once published, `publish.yml` kicks in and ships the
+# tagged build to PyPI.
+
+name: Release Drafter
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-drafter-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update_release_draft:
+    name: Update release draft
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: release-drafter/release-drafter@v6
+        with:
+          config-name: release-drafter.yml
+          disable-autolabeler: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

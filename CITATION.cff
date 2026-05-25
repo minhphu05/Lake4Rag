@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use Lake4Rag in academic or industry work, please cite it."
+title: "Lake4Rag: High-performance, stateful RAG data pipeline framework"
+abstract: >-
+  Lake4Rag is a Python-native, lakehouse-first data pipeline framework
+  for Retrieval-Augmented Generation. It combines Polars and delta-rs
+  (Rust-to-Rust, no JVM) with the Medallion Architecture (Bronze /
+  Silver / Gold Delta tables) to offer stateful incremental sync,
+  in-lake vector search, and a pluggable BYO parser / chunker /
+  embedder / sink stack.
+authors:
+  - name: "Lake4Rag Authors"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/lake4rag/lake4rag"
+url: "https://lake4rag.github.io/lake4rag/"
+version: "0.2.0"
+date-released: "2026-05-16"
+keywords:
+  - retrieval-augmented-generation
+  - rag
+  - vector-database
+  - delta-lake
+  - polars
+  - medallion-architecture
+  - lakehouse
+  - data-engineering
+  - embeddings

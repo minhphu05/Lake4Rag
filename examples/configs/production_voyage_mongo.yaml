@@ -1,0 +1,54 @@
+# Copyright 2026 Lake4Rag Authors
+# Licensed under the Apache License, Version 2.0
+#
+# Production-shaped pipeline:
+#   storage  : ADLS Gen2 Delta Lake
+#   parser   : FastPDFParser (PyMuPDF)
+#   processor: PolarsProcessor / recursive 512/50
+#   embedder : Voyage AI voyage-2
+#   sink     : MongoDB Atlas Vector Search
+#
+# Set env vars before running:
+#   AZ_TENANT_ID, AZ_CLIENT_ID, AZ_CLIENT_SECRET
+#   VOYAGE_API_KEY
+#   MONGO_URI
+
+storage:
+  uri: "abfss://rag-lakehouse@datalake.dfs.core.windows.net/"
+  format: delta
+  options:
+    azure_tenant_id: "${AZ_TENANT_ID}"
+    azure_client_id: "${AZ_CLIENT_ID}"
+    azure_client_secret: "${AZ_CLIENT_SECRET}"
+
+ingestor:
+  type: filesystem
+  source: "abfss://rag-input@datalake.dfs.core.windows.net/2026/05/"
+  options:
+    include: ["*.pdf"]
+    recursive: true
+
+parser:
+  type: fast_pdf
+  options:
+    skip_blank_pages: true
+
+processor:
+  type: polars
+  chunk_size: 512
+  chunk_overlap: 50
+  strategy: recursive
+
+embedder:
+  type: voyage
+  model: voyage-2
+  batch_size: 128
+  max_retries: 5
+
+sink:
+  type: mongodb
+  options:
+    connection_string: "${MONGO_URI}"
+    database: rag
+    collection: legal_docs
+    index_name: vector_index

@@ -1,0 +1,37 @@
+# Lake4Rag CODEOWNERS
+#
+# Lines are matched in order; the LAST matching pattern wins per file.
+# Owners listed here are auto-requested as reviewers when their
+# matching paths change.
+#
+# Syntax docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-security/customizing-your-repository/about-code-owners
+
+# Default: the core maintainers own everything until specific owners are
+# delegated below.
+*                                       @lake4rag/maintainers
+
+# Storage / lakehouse internals -- careful with Delta semantics here.
+/src/lake4rag/storage/                  @lake4rag/maintainers
+/src/lake4rag/pipeline.py               @lake4rag/maintainers
+
+# Sinks: each sink should ideally have a dedicated owner who runs the
+# integration tests against the real database.
+/src/lake4rag/sinks/native_lake.py      @lake4rag/maintainers
+/src/lake4rag/sinks/_native/            @lake4rag/maintainers
+
+# Documentation -- both English and Vietnamese versions land in `docs/`.
+/docs/                                  @lake4rag/docs
+/mkdocs.yml                             @lake4rag/docs
+/README.md                              @lake4rag/maintainers @lake4rag/docs
+/README.vi.md                           @lake4rag/maintainers @lake4rag/docs
+
+# Tests -- contributors should not need a special review for unit tests,
+# but global test config changes go through maintainers.
+/pyproject.toml                         @lake4rag/maintainers
+/.github/                               @lake4rag/maintainers
+
+# Security policy + supply chain (CI/CD, publish, dependabot, codeql).
+/SECURITY.md                            @lake4rag/security
+/.github/workflows/codeql.yml           @lake4rag/security
+/.github/workflows/publish.yml          @lake4rag/security
+/.github/dependabot.yml                 @lake4rag/security

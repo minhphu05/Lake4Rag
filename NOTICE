@@ -1,0 +1,47 @@
+Lake4Rag
+Copyright 2026 Lake4Rag Authors
+
+This product includes software developed by the Lake4Rag project
+(https://github.com/lake4rag/lake4rag).
+
+================================================================================
+Third-Party Software Notices and Information
+================================================================================
+
+This product depends on the following third-party libraries, which carry their
+own copyright notices and license terms. The full text of each license is
+available in the linked locations.
+
+--------------------------------------------------------------------------------
+Apache License, Version 2.0
+--------------------------------------------------------------------------------
+
+  - Apache Arrow (https://arrow.apache.org/)
+      Copyright 2016-2026 The Apache Software Foundation
+
+  - Polars (https://pola.rs/)
+      Copyright (c) 2020 Ritchie Vink
+      Licensed under the MIT License
+
+  - delta-rs / deltalake (https://github.com/delta-io/delta-rs)
+      Copyright 2020-2026 The Delta Lake Project Authors
+      Licensed under the Apache License, Version 2.0
+
+--------------------------------------------------------------------------------
+MIT License
+--------------------------------------------------------------------------------
+
+  - PyMuPDF (https://github.com/pymupdf/PyMuPDF) - optional dependency
+  - tiktoken (https://github.com/openai/tiktoken) - optional dependency
+
+--------------------------------------------------------------------------------
+Other
+--------------------------------------------------------------------------------
+
+  - pydantic (https://github.com/pydantic/pydantic) - MIT License
+  - rich    (https://github.com/Textualize/rich) - MIT License
+  - tenacity (https://github.com/jd/tenacity) - Apache License 2.0
+  - PyYAML  (https://pyyaml.org/) - MIT License
+
+For full license text of each dependency, please refer to the corresponding
+project repository or the wheel/sdist metadata distributed with the package.

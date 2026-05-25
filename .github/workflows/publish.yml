@@ -1,0 +1,137 @@
+# Copyright 2026 Lake4Rag Authors
+# Licensed under the Apache License, Version 2.0
+#
+# Build + publish Lake4Rag to PyPI using OIDC Trusted Publishing.
+# Triggered on a GitHub Release (recommended) or manually for
+# TestPyPI dry-runs of release candidates.
+#
+# REQUIRED ONE-TIME SETUP on pypi.org (and test.pypi.org):
+#   1. Create the project `lake4rag` (uploading nothing yet).
+#   2. Project settings -> Publishing -> "Add a new trusted publisher":
+#        Owner:               lake4rag
+#        Repository:          lake4rag
+#        Workflow filename:   publish.yml
+#        Environment:         pypi   (or testpypi for test.pypi.org)
+#   3. Repeat for test.pypi.org with environment `testpypi`.
+#
+# No API tokens are stored anywhere -- OIDC issues a short-lived
+# token per workflow run.
+
+name: Publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Where to publish"
+        required: true
+        type: choice
+        default: "testpypi"
+        options:
+          - "testpypi"
+          - "pypi"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.event.release.tag_name || inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Build the sdist + wheel exactly once, share via artifact.
+  # ---------------------------------------------------------------------------
+  build:
+    name: Build distributions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write   # for `attestations: true` in publish step
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install build tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install build twine
+
+      - name: Build sdist + wheel
+        run: python -m build
+
+      - name: Verify metadata (twine check)
+        run: twine check --strict dist/*
+
+      - name: Show dist contents
+        run: ls -la dist/
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lake4rag-dist
+          path: dist/
+          retention-days: 7
+
+  # ---------------------------------------------------------------------------
+  # 2. Publish to TestPyPI (manual dry-run path).
+  # ---------------------------------------------------------------------------
+  publish-testpypi:
+    name: Publish to TestPyPI
+    if: github.event_name == 'workflow_dispatch' && inputs.target == 'testpypi'
+    runs-on: ubuntu-latest
+    needs: build
+    timeout-minutes: 10
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/lake4rag
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: lake4rag-dist
+          path: dist/
+
+      - name: Publish to TestPyPI (OIDC trusted publisher)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          attestations: true
+          print-hash: true
+
+  # ---------------------------------------------------------------------------
+  # 3. Publish to PyPI on a published release, or on a manual `pypi` run.
+  # ---------------------------------------------------------------------------
+  publish-pypi:
+    name: Publish to PyPI
+    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.target == 'pypi')
+    runs-on: ubuntu-latest
+    needs: build
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/p/lake4rag
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: lake4rag-dist
+          path: dist/
+
+      - name: Publish to PyPI (OIDC trusted publisher + SLSA attestations)
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true
+          print-hash: true

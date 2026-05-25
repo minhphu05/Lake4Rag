@@ -1,0 +1,30 @@
+# Copyright 2026 Lake4Rag Authors
+# Licensed under the Apache License, Version 2.0
+#
+# Tiny, dependency-free pipeline: local Delta Lake + HashEmbedder + InMemorySink.
+# Used by examples/02_yaml_config.py and examples/run_with_cli.sh.
+
+storage:
+  uri: "file:///tmp/lake4rag-yaml-demo"
+
+ingestor:
+  type: filesystem
+  options:
+    include: ["*.txt", "*.md"]
+
+parser:
+  type: simple_text
+
+processor:
+  type: polars
+  chunk_size: 256
+  chunk_overlap: 32
+  strategy: recursive
+
+embedder:
+  type: hash
+  options:
+    dim: 64
+
+sink:
+  type: inmemory

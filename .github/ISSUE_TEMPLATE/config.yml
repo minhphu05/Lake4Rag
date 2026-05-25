@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://lake4rag.github.io/lake4rag/
+    about: Read the docs before opening an issue.
+  - name: Discussions
+    url: https://github.com/lake4rag/lake4rag/discussions
+    about: Have a question or want to share an idea? Start a discussion.
+  - name: Security vulnerability
+    url: https://github.com/lake4rag/lake4rag/security/advisories/new
+    about: Please report security issues privately, not via public issues.

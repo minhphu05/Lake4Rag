@@ -1,0 +1,318 @@
+# Copyright 2026 Lake4Rag Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lake4rag"
+dynamic = ["version"]
+description = "High-performance, stateful RAG data pipeline framework leveraging Polars + delta-rs and the Medallion Architecture."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+    { name = "Lake4Rag Authors" },
+]
+maintainers = [
+    { name = "Lake4Rag Authors" },
+]
+keywords = [
+    "rag",
+    "retrieval-augmented-generation",
+    "vector-database",
+    "delta-lake",
+    "polars",
+    "medallion-architecture",
+    "lakehouse",
+    "embeddings",
+    "data-engineering",
+    "etl",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Rust",
+    "Topic :: Database",
+    "Topic :: Database :: Database Engines/Servers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+# Core runtime: keep it light. Optional integrations live in extras.
+dependencies = [
+    "polars>=1.0.0",
+    "deltalake>=0.18.0",
+    "pyarrow>=14.0.0",
+    "pydantic>=2.5.0",
+    "tenacity>=8.2.0",
+    "PyYAML>=6.0",
+    "rich>=13.0",
+    # NativeLakeSink brute-force engine relies on NumPy SIMD dot products.
+    # NumPy is already required by pyarrow but we declare it explicitly.
+    "numpy>=1.24",
+    "typing-extensions>=4.9; python_version < '3.12'",
+    # Windows + macOS Polars needs tzdata for tz-aware Datetime iter_rows.
+    "tzdata>=2024.1; sys_platform == 'win32' or sys_platform == 'darwin'",
+]
+
+[project.optional-dependencies]
+# Parser extras (BYOP - users opt-in to the heavy stuff)
+pdf = ["PyMuPDF>=1.23.0"]
+tokenizers = ["tiktoken>=0.7.0"]
+# UniversalParser bundle: lightweight handlers for Office / books / web.
+# Total wheel footprint ~25 MB.
+universal = [
+    "PyMuPDF>=1.23.0",          # .pdf
+    "docx2txt>=0.9",            # .docx
+    "python-pptx>=0.6.23",      # .pptx
+    "openpyxl>=3.1",            # .xlsx
+    "beautifulsoup4>=4.12",     # .html / .htm
+    "ebooklib>=0.18",           # .epub
+    "striprtf>=0.0.27",         # .rtf
+]
+
+# Embedder extras
+voyage = ["voyageai>=0.2.0"]
+openai = ["openai>=1.30.0"]
+local = ["sentence-transformers>=2.7.0"]
+
+# Sentence segmenters (chunkers)
+sentencers = ["blingfire>=0.1.8", "nltk>=3.8"]
+
+# Sink extras
+pgvector = ["psycopg[binary,pool]>=3.1.0", "pgvector>=0.2.5"]
+mongodb = ["pymongo>=4.6.0"]
+qdrant = ["qdrant-client>=1.9.0"]
+milvus = ["pymilvus>=2.4.0"]
+pinecone = ["pinecone-client>=4.0.0"]
+
+# NativeLakeSink: HNSW engine via USearch. Brute-force engine ships in core.
+native_lake = ["usearch>=2.13"]
+
+# Cloud storage credential providers
+azure = ["azure-identity>=1.15.0", "azure-storage-blob>=12.19.0"]
+aws = ["boto3>=1.34.0"]
+gcs = ["google-cloud-storage>=2.14.0"]
+
+# Convenience meta-extras
+all = [
+    "PyMuPDF>=1.23.0",
+    "tiktoken>=0.7.0",
+    "docx2txt>=0.9",
+    "python-pptx>=0.6.23",
+    "openpyxl>=3.1",
+    "beautifulsoup4>=4.12",
+    "ebooklib>=0.18",
+    "striprtf>=0.0.27",
+    "voyageai>=0.2.0",
+    "openai>=1.30.0",
+    "psycopg[binary,pool]>=3.1.0",
+    "pgvector>=0.2.5",
+    "pymongo>=4.6.0",
+    "qdrant-client>=1.9.0",
+    "pymilvus>=2.4.0",
+    "pinecone-client>=4.0.0",
+    "usearch>=2.13",
+]
+
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "pytest-asyncio>=0.23",
+    "pytest-mock>=3.12",
+    "hypothesis>=6.100",
+    "ruff>=0.4.0",
+    "mypy>=1.8",
+    "pre-commit>=3.6",
+    "build>=1.0",
+    "twine>=4.0",
+]
+
+docs = [
+    "mkdocs-material>=9.5.0",
+    "mkdocstrings[python]>=0.24.0",
+    "mkdocs-gen-files>=0.5.0",
+    "mkdocs-static-i18n>=1.2",
+    "pymdown-extensions>=10.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/lake4rag/lake4rag"
+Documentation = "https://lake4rag.github.io/lake4rag/"
+Repository = "https://github.com/lake4rag/lake4rag"
+Issues = "https://github.com/lake4rag/lake4rag/issues"
+Changelog = "https://github.com/lake4rag/lake4rag/blob/main/CHANGELOG.md"
+
+[project.scripts]
+lake4rag = "lake4rag.cli:main"
+
+# ----------------------------------------------------------------------------
+# Build configuration
+# ----------------------------------------------------------------------------
+[tool.hatch.version]
+path = "src/lake4rag/_version.py"
+pattern = '''(?x)^__version__(?::\s*str)?\s*=\s*["'](?P<version>[^"']+)["']'''
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lake4rag"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/docs",
+    "/examples",
+    "README.md",
+    "README.vi.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md",
+    "CITATION.cff",
+]
+
+# ----------------------------------------------------------------------------
+# Ruff (linter + formatter)
+# ----------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+extend-exclude = [
+    "docs/_build",
+    "site",
+    "_site",
+    ".research",   # third-party clones for comparison research
+    ".smoke",
+    ".venv",
+    "dist",
+    "build",
+]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",   # pycodestyle + pyflakes
+    "I",              # isort
+    "B",              # flake8-bugbear
+    "C4",             # flake8-comprehensions
+    "UP",             # pyupgrade
+    "SIM",            # flake8-simplify
+    "RUF",            # ruff-specific
+]
+ignore = [
+    "E501",  # line length handled by formatter
+    "B008",  # function call in default args (FastAPI/Pydantic style)
+    "RUF012", # mutable class attributes - we use them in pydantic models
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests legitimately use `pytest.importorskip()` followed by module-level
+# imports (E402), assert raises Exception for "any failure" (B017), and
+# bare asserts of constants (B011).
+"tests/**/*.py" = ["B011", "B017", "E402"]
+"examples/**/*.py" = ["E402", "F401"]
+# CJK sentence terminators are real code, not typos.
+"src/lake4rag/chunkers/sentence.py" = ["RUF001", "RUF002", "RUF003"]
+"src/lake4rag/chunkers/_abbrev.py" = ["RUF001", "RUF002", "RUF003"]
+# We use the proper × (mul) sign in benchmarks ("50k × 256"). Not a typo.
+"src/lake4rag/sinks/_native/brute_force.py" = ["RUF002"]
+"tests/unit/sinks/test_native_lake_perf.py" = ["RUF001", "RUF002", "RUF003"]
+# BaseChunker is abstract by convention even though all methods have
+# fallback impls; vacuum/optimize/close are deliberately overridable hooks.
+"src/lake4rag/chunkers/base.py" = ["B024"]
+"src/lake4rag/sinks/base.py" = ["B027"]
+"src/lake4rag/storage/base.py" = ["B027"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+# ----------------------------------------------------------------------------
+# Mypy
+# ----------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.10"
+strict_optional = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true
+disallow_untyped_defs = false
+follow_imports = "silent"
+
+# ----------------------------------------------------------------------------
+# Pytest
+# ----------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = [
+    "-ra",
+    "--strict-markers",
+]
+testpaths = ["tests"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as requiring external services",
+    "cloud: marks tests requiring cloud credentials",
+]
+
+[tool.coverage.run]
+source = ["src/lake4rag"]
+branch = true
+omit = [
+    "*/tests/*",
+    "*/_version.py",
+    "*/cli.py",
+    # Optional sinks that need a running external service to exercise.
+    "*/sinks/pgvector.py",
+    "*/sinks/mongodb.py",
+    "*/sinks/qdrant.py",
+    "*/sinks/milvus.py",
+    "*/sinks/pinecone.py",
+    # Optional embedders that need API keys / heavy ML deps.
+    "*/embedder/voyage.py",
+    "*/embedder/openai.py",
+    "*/embedder/local.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+    "@(abc\\.)?abstractmethod",
+    "raise ImportError",
+]
+# Core engine should remain well-tested; integration paths for optional
+# extras are excluded above.
+fail_under = 80
+show_missing = true
+skip_covered = false
+
+[tool.coverage.html]
+directory = "htmlcov"

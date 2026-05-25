@@ -1,0 +1,12 @@
+# Lake4Rag funding configuration.
+#
+# Replace or remove platforms below once the project sets up its
+# sponsorship accounts. Until then this file is intentionally empty
+# (rendered as "no sponsorship buttons" on GitHub).
+#
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-security/customizing-your-repository/displaying-a-sponsor-button-in-your-repository
+
+# github: [lake4rag]
+# open_collective: lake4rag
+# ko_fi: lake4rag
+# custom: ["https://lake4rag.dev/sponsor"]

@@ -1,0 +1,84 @@
+# Lake4Rag Dependabot configuration
+#
+# Weekly checks for both the Python runtime/dev deps and the
+# GitHub Actions used by our CI/CD. Grouped updates keep the PR
+# volume manageable.
+#
+# Docs: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  # ---------------------------------------------------------------------------
+  # Python runtime + dev / docs extras (read from pyproject.toml)
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 8
+    labels:
+      - "dependencies"
+      - "python"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    groups:
+      core-runtime:
+        patterns:
+          - "polars*"
+          - "deltalake*"
+          - "pyarrow*"
+          - "pydantic*"
+          - "numpy*"
+      embedder-clients:
+        patterns:
+          - "openai*"
+          - "voyageai*"
+          - "sentence-transformers*"
+      sink-clients:
+        patterns:
+          - "psycopg*"
+          - "pgvector*"
+          - "pymongo*"
+          - "qdrant-client*"
+          - "pymilvus*"
+          - "pinecone*"
+      dev-tools:
+        patterns:
+          - "pytest*"
+          - "ruff*"
+          - "mypy*"
+          - "pre-commit*"
+          - "build*"
+          - "twine*"
+          - "hypothesis*"
+      docs-tools:
+        patterns:
+          - "mkdocs*"
+          - "mkdocstrings*"
+          - "pymdown-extensions*"
+
+  # ---------------------------------------------------------------------------
+  # GitHub Actions (workflow files in .github/workflows/)
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 4
+    labels:
+      - "dependencies"
+      - "ci"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    groups:
+      actions:
+        patterns:
+          - "*"
